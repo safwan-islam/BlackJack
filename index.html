@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blackjack</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header>
+  <h1>Blackjack</h1>
+  <p>6-Deck Shoe &nbsp;·&nbsp; Dealer Stands on Soft 17 &nbsp;·&nbsp; Blackjack Pays 3:2</p>
+</header>
+
+<div class="table">
+
+  <!-- HUD -->
+  <div class="hud">
+    <div class="hud-item">
+      <span>Chips</span>
+      <strong id="chip-count">$1,000</strong>
+    </div>
+    <div class="hud-item" style="text-align:center;">
+      <span>Current Bet</span>
+      <strong id="bet-amount">—</strong>
+    </div>
+    <div class="hud-item" style="text-align:right;">
+      <span>Rules</span>
+      <strong style="font-size:.85rem;color:#a5d6a7;">DD on 2 cards</strong>
+    </div>
+  </div>
+
+  <!-- Dealer zone -->
+  <div class="zone">
+    <div class="zone-label">
+      Dealer
+      <span class="score-badge" id="dealer-cards-score"></span>
+    </div>
+    <div class="card-row" id="dealer-cards"></div>
+  </div>
+
+  <!-- Message -->
+  <div class="message hidden" id="message"></div>
+
+  <!-- Player zone -->
+  <div class="zone">
+    <div class="zone-label">
+      You
+      <span class="score-badge" id="player-cards-score"></span>
+    </div>
+    <div class="card-row" id="player-cards"></div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls" id="controls">
+
+    <!-- Betting controls -->
+    <div id="betting-controls">
+      <div id="chip-row"></div>
+      <div class="action-row" style="margin-top:12px;">
+        <button class="btn btn-secondary" id="clear-btn">Clear Bet</button>
+        <button class="btn btn-reset"     id="reset-balance-btn">Reset $1,000</button>
+        <button class="btn btn-primary"   id="deal-btn" disabled>Deal</button>
+      </div>
+    </div>
+
+    <!-- In-game controls -->
+    <div id="game-controls" class="action-row hidden">
+      <button class="btn btn-success" id="hit-btn">Hit</button>
+      <button class="btn btn-danger"  id="stand-btn">Stand</button>
+      <button class="btn btn-info"    id="double-btn">Double Down</button>
+    </div>
+
+    <!-- Result controls -->
+    <div id="result-controls" class="action-row hidden">
+      <button class="btn btn-primary"   id="next-btn">Next Hand</button>
+      <button class="btn btn-secondary hidden" id="rebuy-btn">Rebuy $1,000</button>
+    </div>
+
+  </div>
+</div>
+
+<script src="js/deck.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
